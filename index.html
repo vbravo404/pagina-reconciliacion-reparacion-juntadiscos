@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LO SIENTO AMIGOS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="index-body">
+
+  <!-- Capas de fondo para el crossfade -->
+  <div class="bg-layers">
+    <div class="bg-layer bg-base"></div>
+    <div class="bg-layer bg-hellfire" id="bg-hellfire"></div>
+    <div class="bg-layer bg-punisher" id="bg-punisher"></div>
+  </div>
+
+  <h1 class="main-title">LO SIENTO AMIGOS</h1>
+  <p class="audio-hint" id="audioHint">
+    Haz clic en cualquier parte de la página una vez para activar el audio al pasar el mouse.
+  </p>
+
+  <div class="albums-container">
+    <!-- Portada 1: Hellfire -->
+    <a href="hellfire.html" class="album-card" data-audio="assets/audio/preview-hellfire.mp3" data-bg="bg-hellfire">
+      <img src="assets/img/portada-hellfire.jpg" alt="Portada de Hellfire" />
+      <div class="album-label">Hellfire</div>
+    </a>
+
+    <!-- Portada 2: Punisher -->
+    <a href="punisher.html" class="album-card" data-audio="assets/audio/preview-punisher.mp3" data-bg="bg-punisher">
+      <img src="assets/img/portada-punisher.jpg" alt="Portada de Punisher" />
+      <div class="album-label">Punisher</div>
+    </a>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.album-card');
+    const audioHint = document.getElementById('audioHint');
+    const hoverAudio = new Audio();
+    hoverAudio.volume = 0.7;
+
+    document.addEventListener('click', () => {
+      audioHint.style.opacity = '0.3';
+      audioHint.textContent = 'Audio activado — pasa el mouse sobre una portada.';
+    }, { once: true });
+
+    cards.forEach(card => {
+      const targetBgId = card.getAttribute('data-bg');
+      const targetBgEl = document.getElementById(targetBgId);
+
+      card.addEventListener('mouseenter', () => {
+        // Activa el fade del fondo correspondiente
+        if (targetBgEl) targetBgEl.classList.add('active');
+
+        // Reproduce la canción de preview
+        const src = card.getAttribute('data-audio');
+        if (hoverAudio.src !== new URL(src, location.href).href) {
+          hoverAudio.src = src;
+        }
+        hoverAudio.currentTime = 0;
+        hoverAudio.play().catch(() => {});
+      });
+
+      card.addEventListener('mouseleave', () => {
+        // Desvanece de vuelta a fondo-base.png
+        if (targetBgEl) targetBgEl.classList.remove('active');
+
+        // Detiene el audio
+        hoverAudio.pause();
+        hoverAudio.currentTime = 0;
+      });
+    });
+  </script>
+</body>
+</html>

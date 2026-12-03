@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELLFIRE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+
+  <!-- BANNER PRINCIPAL -->
+  <header class="hero-banner">
+    <h1>HELLFIRE</h1>
+    <nav class="anchor-nav">
+      <a href="#yo-con-cada-cancion">Yo con cada canción</a>
+      <a href="#la-montana-rusa">La montaña rusa</a>
+      <a href="#mi-top">Mi Top</a>
+      <a href="index.html">Volver al inicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: YO CON CADA CANCIÓN -->
+    <section id="yo-con-cada-cancion" class="section-block">
+      <h2 class="section-title">Yo con cada canción</h2>
+      <div class="songs-grid" id="songsGrid">
+        <!-- Se genera automáticamente desde JS -->
+      </div>
+    </section>
+
+    <!-- MODAL DE VIDEO -->
+    <div class="video-modal" id="videoModal">
+      <div class="video-modal-content">
+        <h3 id="modalSongTitle"></h3>
+        <video id="modalVideo" controls autoplay></video>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: LA MONTAÑA RUSA -->
+    <section id="la-montana-rusa" class="section-block">
+      <h2 class="section-title">La montaña rusa</h2>
+
+      <!-- Pantalla previa sin música -->
+      <div class="gate-card" id="coasterGate">
+        <img src="assets/img/montana-rusa-intro.jpg" alt="Entrar a la montaña rusa" />
+        <div class="gate-overlay">
+          <h3>¿Listo para el viaje?</h3>
+          <button class="gate-btn" type="button">Subirse a la montaña rusa</button>
+        </div>
+      </div>
+
+      <!-- Experiencia interactiva con slider y música -->
+      <div class="coaster-viewer hidden" id="coasterExperience">
+        <div class="coaster-image-box">
+          <img id="coasterImg" src="" alt="Imagen de la montaña rusa" />
+        </div>
+        <div class="coaster-song-name" id="coasterSongName"></div>
+        <input type="range" id="coasterSlider" class="coaster-slider" min="0" max="9" value="0" />
+        <div class="coaster-counter" id="coasterCounter">1 / 10</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: MI TOP -->
+    <section id="mi-top" class="section-block">
+      <h2 class="section-title">Mi Top</h2>
+
+      <!-- Entrada a la experiencia -->
+      <div class="top-gate-box" id="topGate">
+        <p>Descubre mi ranking del 10 al 1. Sube el volumen para los tambores.</p>
+        <button class="gate-btn" id="startTopBtn" type="button">Comenzar el Top 10</button>
+      </div>
+
+      <!-- Escenario del Top -->
+      <div class="top-stage hidden" id="topStage">
+        <div class="top-card" id="topCard">
+          <div class="rank-number" id="rankNumber">10</div>
+          <div class="rank-song" id="rankSong"></div>
+        </div>
+        <div class="drag-hint" id="dragHint"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTONES FINALES -->
+  <footer class="page-footer">
+    <a href="#top" class="footer-btn">Volver al principio</a>
+    <a href="index.html" class="footer-btn primary">Volver al inicio</a>
+  </footer>
+
+  <!-- CANVAS PARA EL CONFETI -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // =========================================================
+    // 1. DATOS DE LAS CANCIONES (Reemplaza las rutas por tus archivos)
+    // =========================================================
+    const songsData = [
+      { title: "Hellfire",                  video: "assets/video/01-hellfire.mp4",    img: "assets/img/coaster-01.jpg", audio: "assets/audio/01-hellfire.mp3" },
+      { title: "Sugar/Tzu",                 video: "assets/video/02-sugartzu.mp4",    img: "assets/img/coaster-02.jpg", audio: "assets/audio/02-sugartzu.mp3" },
+      { title: "Eat Men Eat",               video: "assets/video/03-eatmeneat.mp4",   img: "assets/img/coaster-03.jpg", audio: "assets/audio/03-eatmeneat.mp3" },
+      { title: "Welcome to Hell",           video: "assets/video/04-welcome.mp4",     img: "assets/img/coaster-04.jpg", audio: "assets/audio/04-welcome.mp3" },
+      { title: "Still",                     video: "assets/video/05-still.mp4",       img: "assets/img/coaster-05.jpg", audio: "assets/audio/05-still.mp3" },
+      { title: "Half Time",                 video: "assets/video/06-halftime.mp4",    img: "assets/img/coaster-06.jpg", audio: "assets/audio/06-halftime.mp3" },
+      { title: "The Race Is About To Begin",video: "assets/video/07-therace.mp4",     img: "assets/img/coaster-07.jpg", audio: "assets/audio/07-therace.mp3" },
+      { title: "Dangerous Liaisons",        video: "assets/video/08-dangerous.mp4",   img: "assets/img/coaster-08.jpg", audio: "assets/audio/08-dangerous.mp3" },
+      { title: "The Defence",               video: "assets/video/09-defence.mp4",     img: "assets/img/coaster-09.jpg", audio: "assets/audio/09-defence.mp3" },
+      { title: "27 Questions",              video: "assets/video/10-27questions.mp4", img: "assets/img/coaster-10.jpg", audio: "assets/audio/10-27questions.mp3" }
+    ];
+
+    // Orden de tu Top 10 (índice 0 = puesto #10, índice 9 = puesto #1)
+    // Edita este arreglo según tu ranking personal:
+    const myTopRanking = [
+      "Half Time",                   // #10
+      "The Defence",                 // #9
+      "Hellfire",                    // #8
+      "Still",                       // #7
+      "Dangerous Liaisons",          // #6
+      "27 Questions",                // #5
+      "The Race Is About To Begin",  // #4
+      "Eat Men Eat",                 // #3 (Bronce)
+      "Sugar/Tzu",                   // #2 (Plata)
+      "Welcome to Hell"              // #1 (Oro + Confeti)
+    ];
+
+    // Audios globales
+    const coasterAudio = new Audio();
+    coasterAudio.loop = true;
+
+    const drumrollAudio = new Audio("assets/audio/tambores.mp3");
+
+    function stopBackgroundAudio() {
+      coasterAudio.pause();
+    }
+
+    // =========================================================
+    // 2. SECCIÓN: YO CON CADA CANCIÓN
+    // =========================================================
+    const songsGrid = document.getElementById('songsGrid');
+    const videoModal = document.getElementById('videoModal');
+    const modalSongTitle = document.getElementById('modalSongTitle');
+    const modalVideo = document.getElementById('modalVideo');
+
+    songsData.forEach(song => {
+      const square = document.createElement('div');
+      square.className = 'song-square';
+      square.textContent = song.title;
+
+      square.addEventListener('click', () => {
+        stopBackgroundAudio();
+        modalSongTitle.textContent = song.title;
+        modalVideo.src = song.video;
+        videoModal.classList.add('active');
+        modalVideo.play().catch(() => {});
+      });
+
+      songsGrid.appendChild(square);
+    });
+
+    // Cerrar modal al hacer clic fuera de la ventana
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        videoModal.classList.remove('active');
+        modalVideo.pause();
+        modalVideo.src = "";
+      }
+    });
+
+    // =========================================================
+    // 3. SECCIÓN: LA MONTAÑA RUSA
+    // =========================================================
+    const coasterGate = document.getElementById('coasterGate');
+    const coasterExperience = document.getElementById('coasterExperience');
+    const coasterImg = document.getElementById('coasterImg');
+    const coasterSongName = document.getElementById('coasterSongName');
+    const coasterSlider = document.getElementById('coasterSlider');
+    const coasterCounter = document.getElementById('coasterCounter');
+
+    function loadCoasterSlide(index) {
+      const item = songsData[index];
+      coasterImg.src = item.img;
+      coasterSongName.textContent = item.title;
+      coasterCounter.textContent = `${Number(index) + 1} / ${songsData.length}`;
+
+      coasterAudio.src = item.audio;
+      coasterAudio.currentTime = 0;
+      coasterAudio.play().catch(() => {});
+    }
+
+    coasterGate.addEventListener('click', () => {
+      coasterGate.classList.add('hidden');
+      coasterExperience.classList.remove('hidden');
+      loadCoasterSlide(0);
+    });
+
+    coasterSlider.addEventListener('input', (e) => {
+      loadCoasterSlide(e.target.value);
+    });
+
+    // =========================================================
+    // 4. SECCIÓN: MI TOP (TAMBORES + ARRASTRE + CONFETI)
+    // =========================================================
+    const topGate = document.getElementById('topGate');
+    const startTopBtn = document.getElementById('startTopBtn');
+    const topStage = document.getElementById('topStage');
+    const topCard = document.getElementById('topCard');
+    const rankNumberEl = document.getElementById('rankNumber');
+    const rankSongEl = document.getElementById('rankSong');
+    const dragHintEl = document.getElementById('dragHint');
+
+    let currentTopIndex = 0; // 0 => #10, 9 => #1
+    let canDrag = false;
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+
+    startTopBtn.addEventListener('click', () => {
+      stopBackgroundAudio();
+      topGate.classList.add('hidden');
+      topStage.classList.remove('hidden');
+      showRank(0);
+    });
+
+    function showRank(index) {
+      canDrag = false;
+      const rank = 10 - index;
+      const songTitle = myTopRanking[index];
+
+      // Reset visual de la tarjeta
+      topCard.style.transform = 'translateX(0) rotate(0deg)';
+      topCard.style.opacity = '1';
+      rankSongEl.classList.remove('revealed');
+      rankSongEl.textContent = songTitle;
+      dragHintEl.textContent = 'Redoble de tambores...';
+
+      // Número y colores del podio (3: bronce, 2: plata, 1: oro)
+      rankNumberEl.textContent = `#${rank}`;
+      rankNumberEl.className = 'rank-number';
+      if (rank === 3) rankNumberEl.classList.add('rank-bronze');
+      if (rank === 2) rankNumberEl.classList.add('rank-silver');
+      if (rank === 1) rankNumberEl.classList.add('rank-gold');
+
+      // Reproducir efecto de tambores y revelar la canción después
+      drumrollAudio.currentTime = 0;
+      drumrollAudio.play().catch(() => {});
+
+      setTimeout(() => {
+        rankSongEl.classList.add('revealed');
+        if (rank === 1) {
+          dragHintEl.textContent = '¡Número 1 revelado!';
+          launchConfetti();
+        } else {
+          dragHintEl.textContent = '← Mantén arrastrada la tarjeta hacia un lado para pasar al siguiente puesto →';
+          canDrag = true;
+        }
+      }, 1500); // Ajusta este tiempo (en ms) a la duración de tu archivo tambores.mp3
+    }
+
+    // Eventos de arrastre (Mouse y Touch)
+    topCard.addEventListener('pointerdown', (e) => {
+      if (!canDrag) return;
+      isDragging = true;
+      startX = e.clientX;
+      currentX = 0;
+      topCard.classList.add('dragging');
+      topCard.setPointerCapture(e.pointerId);
+    });
+
+    topCard.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      currentX = e.clientX - startX;
+      const rotation = currentX * 0.05;
+      topCard.style.transform = `translateX(${currentX}px) rotate(${rotation}deg)`;
+    });
+
+    topCard.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      topCard.classList.remove('dragging');
+
+      // Si se arrastró lo suficiente hacia un lado, avanza al siguiente puesto
+      if (Math.abs(currentX) > 120) {
+        const direction = currentX > 0 ? 1 : -1;
+        topCard.style.transform = `translateX(${direction * 600}px) rotate(${direction * 25}deg)`;
+        topCard.style.opacity = '0';
+        canDrag = false;
+
+        setTimeout(() => {
+          currentTopIndex++;
+          if (currentTopIndex < myTopRanking.length) {
+            showRank(currentTopIndex);
+          }
+        }, 320);
+      } else {
+        // Vuelve al centro si no se arrastró suficiente
+        topCard.style.transform = 'translateX(0) rotate(0deg)';
+      }
+    });
+
+    // =========================================================
+    // 5. ANIMACIÓN DE CONFETI PARA EL #1
+    // =========================================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffd43b', '#c92a2a', '#ffffff', '#ff922b', '#dee2e6'];
+      const pieces = Array.from({ length: 160 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 4 + 2.5,
+        speedX: Math.random() * 3 - 1.5,
+        angle: Math.random() * 360,
+        spin: Math.random() * 8 - 4
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frames++;
+        if (frames < 260) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
