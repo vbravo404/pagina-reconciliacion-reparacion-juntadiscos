@@ -489,7 +489,8 @@ body {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center 45%; /* Ajusta este porcentaje */
+  background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 0.65s ease-in-out;
 }
