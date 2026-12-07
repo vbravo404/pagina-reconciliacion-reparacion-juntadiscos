@@ -24,17 +24,73 @@
     <!-- Portada 1: Hellfire -->
     <a href="hellfire.html" class="album-card" data-audio="assets/audio/preview-hellfire.mp3" data-bg="bg-hellfire">
       <img src="assets/img/portada-hellfire.jpg" alt="Portada de Hellfire" />
-      <div class="album-label"></div>
+      <div class="album-label">Hellfire</div>
     </a>
 
     <!-- Portada 2: Punisher -->
     <a href="punisher.html" class="album-card" data-audio="assets/audio/preview-punisher.mp3" data-bg="bg-punisher">
       <img src="assets/img/portada-punisher.jpg" alt="Portada de Punisher" />
-      <div class="album-label"></div>
+      <div class="album-label">Punisher</div>
     </a>
   </div>
 
+  <!-- Separación -->
+  <hr class="index-divider" />
+
+  <!-- Nueva sección: ¿Qué escuchamos ahora? -->
+  <section class="discover-section">
+    <button type="button" class="discover-btn" id="discoverBtn">¿qué escuchamos ahora?</button>
+
+    <div class="discover-arena hidden" id="discoverArena">
+      <!-- Cuadrado 1 -->
+      <div class="mystery-card">
+        <div class="mystery-card-inner">
+          <div class="mystery-face mystery-front">MOVIDO DE ESPAÑA 1975</div>
+          <div class="mystery-face mystery-back">
+            <img src="assets/img/loschichos.jpg" alt="Portada movido/1975/españa" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrado 2 -->
+      <div class="mystery-card">
+        <div class="mystery-card-inner">
+          <div class="mystery-face mystery-front">SUAVE DE CANADÁ 2019</div>
+          <div class="mystery-face mystery-back">
+            <img src="assets/img/meltt.jpg" alt="Portada suave/2019/canadá" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrado 3 -->
+      <div class="mystery-card">
+        <div class="mystery-card-inner">
+          <div class="mystery-face mystery-front">MOVIDO DE CHILE 1974</div>
+          <div class="mystery-face mystery-back">
+            <img src="assets/img/santa.jpg" alt="Portada movido/1974/chile" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrado 4 -->
+      <div class="mystery-card">
+        <div class="mystery-card-inner">
+          <div class="mystery-face mystery-front">SENTIMENTAL DE CHILE 2005</div>
+          <div class="mystery-face mystery-back">
+            <img src="assets/img/manuel.jpg" alt="Portada sentimental/2005/chile" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Signo de interrogación grande en el centro -->
+      <div class="center-question-mark">?</div>
+    </div>
+  </section>
+
   <script>
+    // =========================================================
+    // 1. PORTADAS PRINCIPALES (FADE DE FONDO + AUDIO EN HOVER)
+    // =========================================================
     const cards = document.querySelectorAll('.album-card');
     const audioHint = document.getElementById('audioHint');
     const hoverAudio = new Audio();
@@ -50,10 +106,8 @@
       const targetBgEl = document.getElementById(targetBgId);
 
       card.addEventListener('mouseenter', () => {
-        // Activa el fade del fondo correspondiente
         if (targetBgEl) targetBgEl.classList.add('active');
 
-        // Reproduce la canción de preview
         const src = card.getAttribute('data-audio');
         if (hoverAudio.src !== new URL(src, location.href).href) {
           hoverAudio.src = src;
@@ -63,12 +117,28 @@
       });
 
       card.addEventListener('mouseleave', () => {
-        // Desvanece de vuelta a fondo-base.png
         if (targetBgEl) targetBgEl.classList.remove('active');
 
-        // Detiene el audio
         hoverAudio.pause();
         hoverAudio.currentTime = 0;
+      });
+    });
+
+    // =========================================================
+    // 2. SECCIÓN "¿QUÉ ESCUCHAMOS AHORA?" (REVELAR + VOLTEAR)
+    // =========================================================
+    const discoverBtn = document.getElementById('discoverBtn');
+    const discoverArena = document.getElementById('discoverArena');
+    const mysteryCards = document.querySelectorAll('.mystery-card');
+
+    discoverBtn.addEventListener('click', () => {
+      discoverArena.classList.remove('hidden');
+      discoverArena.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    mysteryCards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
       });
     });
   </script>

@@ -14,16 +14,15 @@
     <nav class="anchor-nav">
       <a href="#como-siento">como siento este álbum</a>
       <a href="#disco-en-clips">disco en clips</a>
-      <a href="#la-montana-rusa">la montaña rusa</a>
       <a href="#mi-top">mi top</a>
       <a href="index.html">volver al inicio</a>
     </nav>
   </header>
 
   <main>
-    <!-- SECCIÓN 1: COMO SE SIENTE ESTE ÁLBUM -->
-    <section id="como-se-siente" class="section-block">
-      <h2 class="section-title">Como se siente este álbum</h2>
+    <!-- SECCIÓN 1: COMO SIENTO ESTE ÁLBUM -->
+    <section id="como-siento" class="section-block">
+      <h2 class="section-title">Como siento este álbum</h2>
       <div class="album-video-wrapper">
         <video id="albumVideo" controls preload="metadata">
           <source src="assets/video/video-hellfire.mp4" type="video/mp4" />
@@ -35,9 +34,7 @@
     <!-- SECCIÓN 2: DISCO EN CLIPS (CUADRÍCULA DE PORTADAS) -->
     <section id="disco-en-clips" class="section-block">
       <h2 class="section-title">Disco en clips</h2>
-      <div class="clips-grid" id="clipsGrid">
-        <!-- Se genera automáticamente desde JS -->
-      </div>
+      <div class="clips-grid" id="clipsGrid"></div>
     </section>
 
     <!-- VENTANA MODAL PARA LOS VIDEOS DE DISCO EN CLIPS -->
@@ -48,37 +45,7 @@
       </div>
     </div>
 
-    <!-- SECCIÓN 3: LA MONTAÑA RUSA -->
-    <section id="la-montana-rusa" class="section-block">
-      <h2 class="section-title">La montaña rusa</h2>
-
-      <!-- Pantalla previa sin música -->
-      <div class="gate-card" id="coasterGate">
-        <img src="assets/img/montana-rusa-intro.jpg" alt="Entrar a la montaña rusa" />
-        <div class="gate-overlay">
-          <h3>¿Listo para el viaje?</h3>
-          <button class="gate-btn" type="button">Subirse a la montaña rusa</button>
-        </div>
-      </div>
-
-      <!-- Experiencia interactiva con slider, flechas y música -->
-      <div class="coaster-viewer hidden" id="coasterExperience">
-        <div class="coaster-image-box">
-          <img id="coasterImg" src="" alt="Imagen de la montaña rusa" />
-        </div>
-        <div class="coaster-song-name" id="coasterSongName"></div>
-
-        <div class="coaster-controls">
-          <button type="button" class="coaster-arrow" id="coasterPrev" aria-label="Anterior">&#10094;</button>
-          <input type="range" id="coasterSlider" class="coaster-slider" min="0" max="9" value="0" />
-          <button type="button" class="coaster-arrow" id="coasterNext" aria-label="Siguiente">&#10095;</button>
-        </div>
-
-        <div class="coaster-counter" id="coasterCounter">1 / 10</div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 4: MI TOP -->
+    <!-- SECCIÓN 3: MI TOP -->
     <section id="mi-top" class="section-block">
       <h2 class="section-title">Mi Top</h2>
 
@@ -107,108 +74,94 @@
 
   <script>
     // =========================================================
-    // 1. DATOS DE LAS CANCIONES (Revisa que los nombres coincidan con tus archivos)
+    // 1. DATOS DE LAS CANCIONES
     // =========================================================
     const songsData = [
       {
         title: "Hellfire",
         gridImg: "assets/img/portada-hellfire.jpg",
         clipVideo: "assets/video/hellfire-video-01hellfire.mp4",
-        coasterImg: "assets/img/coaster-01.jpg",
         audio: "assets/audio/bh01-hellfire.mp3"
       },
       {
         title: "Sugar/Tzu",
         gridImg: "assets/img/hellfire-grid-02sugartzu.jpg",
         clipVideo: "assets/video/hellfire-video-02sugartzu.mp4",
-        coasterImg: "assets/img/coaster-02.jpg",
         audio: "assets/audio/bh02-sugartzu.mp3"
       },
       {
         title: "Eat Men Eat",
         gridImg: "assets/img/hellfire-grid-03eatmeneat.jpg",
         clipVideo: "assets/video/hellfire-video-03eatmeneat.mp4",
-        coasterImg: "assets/img/coaster-03.jpg",
         audio: "assets/audio/bh03-eatmeneat.mp3"
       },
       {
         title: "Welcome to Hell",
         gridImg: "assets/img/hellfire-grid-04welcometohell.jpg",
         clipVideo: "assets/video/hellfire-video-04welcometohell.mp4",
-        coasterImg: "assets/img/coaster-04.jpg",
         audio: "assets/audio/bh04-welcometohell.mp3"
       },
       {
         title: "Still",
         gridImg: "assets/img/hellfire-grid-05still.jpg",
         clipVideo: "assets/video/hellfire-video-05still.mp4",
-        coasterImg: "assets/img/coaster-05.jpg",
         audio: "assets/audio/bh05-still.mp3"
       },
       {
         title: "Half Time",
         gridImg: "assets/img/hellfire-grid-06halftime.jpg",
         clipVideo: "assets/video/hellfire-video-06halftime.mp4",
-        coasterImg: "assets/img/coaster-06.jpg",
         audio: "assets/audio/bh06-halftime.mp3"
       },
       {
         title: "The Race Is About To Begin",
         gridImg: "assets/img/hellfire-grid-07therace.jpg",
         clipVideo: "assets/video/hellfire-video-07therace.mp4",
-        coasterImg: "assets/img/coaster-07.jpg",
         audio: "assets/audio/bh07-therace.mp3"
       },
       {
         title: "Dangerous Liaisons",
         gridImg: "assets/img/hellfire-grid-08dangerous.jpg",
         clipVideo: "assets/video/hellfire-video-08dangerous.mp4",
-        coasterImg: "assets/img/coaster-08.jpg",
         audio: "assets/audio/bh08-dangerousliaisons.mp3"
       },
       {
         title: "The Defence",
         gridImg: "assets/img/hellfire-grid-09thedefence.jpg",
         clipVideo: "assets/video/hellfire-video-09thedefence.mp4",
-        coasterImg: "assets/img/coaster-09.jpg",
         audio: "assets/audio/bh09-thedefence.mp3"
       },
       {
         title: "27 Questions",
         gridImg: "assets/img/hellfire-grid-1027questions.jpg",
         clipVideo: "assets/video/hellfire-video-1027questions.mp4",
-        coasterImg: "assets/img/coaster-10.jpg",
         audio: "assets/audio/bh10-27questions.mp3"
       }
     ];
 
-    // Orden de tu Top 10 (índice 0 = #10, índice 9 = #1)
+    // Orden de tu Top 10 (ajustado a los nombres bh01..bh10 de arriba)
     const myTopRanking = [
-      { rank: 10, title: "Half Time",                  audio: "assets/audio/06-halftime.mp3" },
-      { rank: 9,  title: "The Defence",                audio: "assets/audio/09-defence.mp3" },
-      { rank: 8,  title: "Hellfire",                   audio: "assets/audio/01-hellfire.mp3" },
-      { rank: 7,  title: "Still",                      audio: "assets/audio/05-still.mp3" },
-      { rank: 6,  title: "Dangerous Liaisons",         audio: "assets/audio/08-dangerous.mp3" },
-      { rank: 5,  title: "27 Questions",               audio: "assets/audio/10-27questions.mp3" },
-      { rank: 4,  title: "The Race Is About To Begin", audio: "assets/audio/07-therace.mp3" },
-      { rank: 3,  title: "Eat Men Eat",                audio: "assets/audio/03-eatmeneat.mp3" },
-      { rank: 2,  title: "Sugar/Tzu",                  audio: "assets/audio/02-sugartzu.mp3" },
-      { rank: 1,  title: "Welcome to Hell",            audio: "assets/audio/04-welcome.mp3" }
+      { rank: 10, title: "Half Time",                         audio: "assets/audio/bh06-halftime.mp3" },
+      { rank: 9,  title: "The Race Is About To Begin",        audio: "assets/audio/bh07-therace.mp3" },
+      { rank: 8,  title: "Dangerous Liaisons",                audio: "assets/audio/bh08-dangerousliaisons.mp3" },
+      { rank: 7,  title: "Hellfire",                          audio: "assets/audio/bh01-hellfire.mp3"},
+      { rank: 6,  title: "27 Questions",                      audio: "assets/audio/bh10-27questions.mp3" },
+      { rank: 5,  title: "Eat Men Eat",                       audio: "assets/audio/bh03-eatmeneat.mp3" },
+      { rank: 4,  title: "The Defence",                       audio: "assets/audio/bh09-thedefence.mp3" },
+      { rank: 3,  title: "Still",                             audio: "assets/audio/bh05-still.mp3" },
+      { rank: 2,  title: "Welcome to Hell",                   audio: "assets/audio/bh04-welcometohell.mp3" },
+      { rank: 1,  title: "Sugar/Tzu",                         audio: "assets/audio/bh02-sugartzu.mp3" }
     ];
 
     // Control centralizado de audio/video
     const albumVideo = document.getElementById('albumVideo');
     const modalClipVideo = document.getElementById('modalClipVideo');
-    const coasterAudio = new Audio();
-    coasterAudio.loop = true;
-
     const topSongAudio = new Audio();
     const drumrollAudio = new Audio("assets/audio/tambores.mp3");
 
     function stopAllAudio(except) {
       if (except !== 'video') albumVideo.pause();
       if (except !== 'modal') modalClipVideo.pause();
-      if (except !== 'coaster') coasterAudio.pause();
       if (except !== 'top') {
         topSongAudio.pause();
         drumrollAudio.pause();
@@ -249,73 +202,16 @@
       modalClipVideo.src = "";
     }
 
-    // Cerrar al hacer clic fuera de la ventana del video
     videoModal.addEventListener('click', (e) => {
-      if (e.target === videoModal) {
-        closeClipModal();
-      }
+      if (e.target === videoModal) closeClipModal();
     });
 
-    // Cerrar también con la tecla Escape
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && videoModal.classList.contains('active')) {
-        closeClipModal();
-      }
+      if (e.key === 'Escape' && videoModal.classList.contains('active')) closeClipModal();
     });
 
     // =========================================================
-    // 3. SECCIÓN: LA MONTAÑA RUSA (SLIDER + FLECHAS)
-    // =========================================================
-    const coasterGate = document.getElementById('coasterGate');
-    const coasterExperience = document.getElementById('coasterExperience');
-    const coasterImg = document.getElementById('coasterImg');
-    const coasterSongName = document.getElementById('coasterSongName');
-    const coasterSlider = document.getElementById('coasterSlider');
-    const coasterPrev = document.getElementById('coasterPrev');
-    const coasterNext = document.getElementById('coasterNext');
-    const coasterCounter = document.getElementById('coasterCounter');
-
-    let currentCoasterIndex = 0;
-
-    function loadCoasterSlide(index) {
-      currentCoasterIndex = Math.max(0, Math.min(songsData.length - 1, Number(index)));
-      stopAllAudio('coaster');
-
-      const item = songsData[currentCoasterIndex];
-      coasterImg.src = item.coasterImg;
-      coasterSongName.textContent = item.title;
-      coasterSlider.value = currentCoasterIndex;
-      coasterCounter.textContent = `${currentCoasterIndex + 1} / ${songsData.length}`;
-
-      // Habilita o deshabilita flechas en los extremos
-      coasterPrev.disabled = currentCoasterIndex === 0;
-      coasterNext.disabled = currentCoasterIndex === songsData.length - 1;
-
-      coasterAudio.src = item.audio;
-      coasterAudio.currentTime = 0;
-      coasterAudio.play().catch(() => {});
-    }
-
-    coasterGate.addEventListener('click', () => {
-      coasterGate.classList.add('hidden');
-      coasterExperience.classList.remove('hidden');
-      loadCoasterSlide(0);
-    });
-
-    coasterSlider.addEventListener('input', (e) => {
-      loadCoasterSlide(e.target.value);
-    });
-
-    coasterPrev.addEventListener('click', () => {
-      loadCoasterSlide(currentCoasterIndex - 1);
-    });
-
-    coasterNext.addEventListener('click', () => {
-      loadCoasterSlide(currentCoasterIndex + 1);
-    });
-
-    // =========================================================
-    // 4. SECCIÓN: MI TOP (MAZO APILADO + FLIP 3D + ARRASTRE)
+    // 3. SECCIÓN: MI TOP (MAZO APILADO + FLIP 3D + ARRASTRE)
     // =========================================================
     const topGate = document.getElementById('topGate');
     const startTopBtn = document.getElementById('startTopBtn');
@@ -472,7 +368,7 @@
     });
 
     // =========================================================
-    // 5. ANIMACIÓN DE CONFETI PARA EL #1
+    // 4. ANIMACIÓN DE CONFETI PARA EL #1
     // =========================================================
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas');
